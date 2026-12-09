@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T03:55:32+00:00",
+  "title": "Design System: PetCare 360 Veterinaria",
+  "extensions": {
+    "colorMeta": {
+      "teal-dark": {
+        "role": "primary",
+        "displayName": "Directory Teal",
+        "canonical": "oklch(40.3% 0.067 209.4)",
+        "tonalRamp": [
+          "#010e11",
+          "#092a2f",
+          "#194a51",
+          "#2b6c76",
+          "#4f8e98",
+          "#7eafb7",
+          "#add1d7",
+          "#ddf3f7"
+        ]
+      },
+      "teal-deep": {
+        "role": "primary",
+        "displayName": "Night Teal",
+        "canonical": "oklch(33.8% 0.056 209.5)",
+        "tonalRamp": [
+          "#020d10",
+          "#10292e",
+          "#23484f",
+          "#386a72",
+          "#598c95",
+          "#86adb4",
+          "#b2cfd5",
+          "#e0f3f6"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "oklch(73.1% 0.182 50.4)",
+        "tonalRamp": [
+          "#1f0100",
+          "#490b00",
+          "#791d00",
+          "#ab3100",
+          "#d35700",
+          "#eb884a",
+          "#ffb58a",
+          "#ffe2c7"
+        ]
+      },
+      "aqua": {
+        "role": "tertiary",
+        "displayName": "Wayfinding Aqua",
+        "canonical": "oklch(77.7% 0.121 201.8)",
+        "tonalRamp": [
+          "#001013",
+          "#002e33",
+          "#005057",
+          "#00747e",
+          "#0097a1",
+          "#50b7be",
+          "#92d7dc",
+          "#cdf8fb"
+        ]
+      },
+      "teal": {
+        "role": "tertiary",
+        "displayName": "Brand Teal",
+        "canonical": "oklch(63.5% 0.108 205.2)",
+        "tonalRamp": [
+          "#000f13",
+          "#002d33",
+          "#004e57",
+          "#00727e",
+          "#0094a1",
+          "#5db5bf",
+          "#99d5dd",
+          "#d1f7fb"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Warm White",
+        "canonical": "oklch(98.1% 0.011 54.5)",
+        "tonalRamp": [
+          "#0d0b0a",
+          "#282422",
+          "#46413e",
+          "#66605c",
+          "#88817c",
+          "#a9a4a0",
+          "#ccc8c5",
+          "#f1eeec"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Clinical Ink",
+        "canonical": "oklch(33.6% 0.027 210.7)",
+        "tonalRamp": [
+          "#070c0e",
+          "#1c2729",
+          "#354548",
+          "#50666a",
+          "#70878c",
+          "#96a9ad",
+          "#becccf",
+          "#e7f0f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet Slate",
+        "canonical": "oklch(54.1% 0.023 211.8)",
+        "tonalRamp": [
+          "#070c0d",
+          "#1e2729",
+          "#374548",
+          "#526569",
+          "#73868a",
+          "#99a8ac",
+          "#c0ccce",
+          "#e8f0f2"
+        ]
+      },
+      "board-soft": {
+        "role": "neutral",
+        "displayName": "Board Mist",
+        "canonical": "oklch(89.8% 0.041 202.2)",
+        "tonalRamp": [
+          "#040d0e",
+          "#17292a",
+          "#2d4749",
+          "#45686b",
+          "#668a8d",
+          "#8eabae",
+          "#b8ced0",
+          "#e4f2f3"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Editorial Sand",
+        "canonical": "oklch(93.8% 0.023 69.6)",
+        "tonalRamp": [
+          "#0e0b07",
+          "#29241e",
+          "#494038",
+          "#6a5f53",
+          "#8c8074",
+          "#ada399",
+          "#cfc8c0",
+          "#f2eee8"
+        ]
+      },
+      "brown": {
+        "role": "neutral",
+        "displayName": "Editorial Brown",
+        "canonical": "oklch(32.5% 0.052 44.8)",
+        "tonalRamp": [
+          "#120905",
+          "#312019",
+          "#553b30",
+          "#7b5849",
+          "#9d7969",
+          "#bc9e90",
+          "#dbc4ba",
+          "#faebe4"
+        ]
+      },
+      "portrait-ground": {
+        "role": "neutral",
+        "displayName": "Portrait Ground",
+        "canonical": "oklch(94.5% 0.005 197.1)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232525",
+          "#404343",
+          "#5e6262",
+          "#7f8383",
+          "#a2a6a6",
+          "#c7caca",
+          "#edefef"
+        ]
+      },
+      "error-border": {
+        "role": "neutral",
+        "displayName": "Error Brick",
+        "canonical": "oklch(51.8% 0.167 33.6)",
+        "tonalRamp": [
+          "#1f0000",
+          "#490900",
+          "#781b06",
+          "#ab2e12",
+          "#d35439",
+          "#eb846d",
+          "#ffb3a0",
+          "#ffe1d4"
+        ]
+      },
+      "error-text": {
+        "role": "neutral",
+        "displayName": "Error Rust",
+        "canonical": "oklch(48.0% 0.154 32.9)",
+        "tonalRamp": [
+          "#1d0100",
+          "#470e04",
+          "#752010",
+          "#a6351f",
+          "#cd5942",
+          "#e68773",
+          "#fdb4a4",
+          "#ffe2d7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The board's opening question; one per page. 2.4rem / 3.25rem (sm) / 3.6rem (lg)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; 2.2rem on phones, 2.75rem from sm."
+      },
+      "directory-name": {
+        "displayName": "Directory Name",
+        "purpose": "Specialty names on directory plaques; 1.55rem / 1.9rem / 2.25rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Vet names, step titles, plaque and tip headings; 1.25-1.6rem, weight 800."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text in Inter, 40-48ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and form labels, Inter 600."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Helper lines, vet areas, errors, copyright; 0.9-0.95rem."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 10px 30px -12px rgb(7 82 92 / 0.28), 0 2px 6px rgb(7 82 92 / 0.08)",
+        "purpose": "Form card, success card, header and submit buttons."
+      },
+      {
+        "name": "board-plaque",
+        "value": "0 24px 60px -20px rgb(0 0 0 / 0.45)",
+        "purpose": "Only the vet plaque floating on the dark teal board."
+      },
+      {
+        "name": "sand-lift",
+        "value": "0 18px 40px -18px rgb(74 43 29 / 0.45)",
+        "purpose": "Video cards on the sand tips field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for the plaque entrance."
+      },
+      {
+        "name": "plaque-in",
+        "value": "240ms ease-out-expo; from opacity 0, translateX(-14px), blur(3px)",
+        "purpose": "Plaque entrance on user selection only; never on load. Reduced motion: animation none (instant swap)."
+      },
+      {
+        "name": "state",
+        "value": "200ms (background-color, border-color, color, transform)",
+        "purpose": "Hover/active state changes; buttons press 1px on :active; the directory arrow and video pill nudge 2px, disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth; auto under prefers-reduced-motion",
+        "purpose": "Anchor navigation, 5.5rem scroll margin under the sticky header."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Teal-dark pill with white label; the WhatsApp action and form submit.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21\"/><path d=\"M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1\"/></svg>Escribir por WhatsApp</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:9999px;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color 200ms,transform 200ms;}.ds-btn-primary{background:var(--color-teal-dark,#07525c);color:#fff;border:0;box-shadow:0 10px 30px -12px rgb(7 82 92 / .28),0 2px 6px rgb(7 82 92 / .08);} .ds-btn-primary:hover{background:var(--color-teal-deep,#053f47);} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:3px solid #07525c;outline-offset:3px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined teal-dark pill for the second action beside a primary.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Pedir cita</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:9999px;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:1rem;cursor:pointer;transition:background-color 200ms,transform 200ms;}.ds-btn-secondary{background:transparent;color:#07525c;border:2px solid #07525c;} .ds-btn-secondary:hover{background:rgb(7 82 92 / .08);} .ds-btn-secondary:focus-visible{outline:3px solid #07525c;outline-offset:3px;}"
+    },
+    {
+      "name": "Directory Plaque Row",
+      "kind": "custom",
+      "refersTo": "directory-row",
+      "description": "Signature pill row on the teal board: round marker, large specialty name, vet name, arrow. The active row becomes an orange field.",
+      "html": "<div class=\"ds-board\"><button class=\"ds-row\" aria-expanded=\"true\"><span class=\"ds-mark\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19.5 13.57L12 21l-7.5-7.43A5 5 0 1 1 12 7.01a5 5 0 1 1 7.5 6.57\"/><path d=\"M5 12h2l2 3 3-6 2 3h3\"/></svg></span><span class=\"ds-name\">Cardiología</span><span class=\"ds-vet\">M.V.Z. Iván Burgos</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 18l6-6M13 6l6 6\"/></svg></button><button class=\"ds-row\" aria-expanded=\"false\"><span class=\"ds-mark\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19.5 13.57L12 21l-7.5-7.43A5 5 0 1 1 12 7.01a5 5 0 1 1 7.5 6.57\"/><path d=\"M5 12h2l2 3 3-6 2 3h3\"/></svg></span><span class=\"ds-name\">Neurología</span><span class=\"ds-vet\">M.V.Z. Alex Estévez</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 18l6-6M13 6l6 6\"/></svg></button></div>",
+      "css": ".ds-board{background:#07525c;padding:24px;display:flex;flex-direction:column;gap:8px;} .ds-row{display:flex;align-items:center;gap:20px;min-height:72px;width:100%;padding:10px 20px 10px 12px;border-radius:9999px;border:1px solid rgb(255 255 255 / .14);background:rgb(255 255 255 / .06);color:#fff;text-align:left;cursor:pointer;transition:background-color 200ms,border-color 200ms,color 200ms;} .ds-row:hover{border-color:rgb(255 255 255 / .3);background:rgb(255 255 255 / .1);} .ds-row:focus-visible{outline:3px solid #ff7f1f;outline-offset:3px;} .ds-mark{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex-shrink:0;border-radius:9999px;border:2px solid rgb(55 205 215 / .55);color:#37cdd7;} .ds-name{font-family:'Nunito Sans',Arial,sans-serif;font-weight:900;font-size:2rem;line-height:1.1;letter-spacing:-.015em;} .ds-vet{margin-left:auto;font-family:Inter,Arial,sans-serif;font-size:.95rem;color:#bfe6e9;} .ds-row svg:last-child{color:rgb(255 255 255 / .5);transition:transform 200ms;} .ds-row:hover svg:last-child{transform:translateX(2px);} @media (prefers-reduced-motion:reduce){.ds-row:hover svg:last-child{transform:none;}} .ds-row[aria-expanded=true]{background:#ff7f1f;border-color:#ff7f1f;color:#263b3f;} .ds-row[aria-expanded=true] .ds-mark{background:#07525c;border-color:#07525c;color:#fff;} .ds-row[aria-expanded=true] .ds-vet{color:#263b3f;font-weight:600;} .ds-row[aria-expanded=true] svg:last-child{color:#263b3f;}"
+    },
+    {
+      "name": "Vet Plaque",
+      "kind": "card",
+      "refersTo": "plaque",
+      "description": "Warm-white card floating on the board: portrait, vet name, what the area treats, two actions. Slides in with plaque-in.",
+      "html": "<div class=\"ds-board2\"><article class=\"ds-plaque\"><div class=\"ds-top\"><div class=\"ds-photo\"></div><div><h3>M.V.Z. Rebeca Ramos</h3><p class=\"ds-area\">Oncología</p></div></div><p class=\"ds-help\"><b>Te ayudamos con: </b>Bultos o masas que aparecen o crecen.</p><a class=\"ds-cta\" href=\"#\">Escribir por WhatsApp</a></article></div>",
+      "css": ".ds-board2{background:#07525c;padding:32px;} .ds-plaque{background:#fff7f2;color:#263b3f;border-radius:20px;padding:24px;box-shadow:0 24px 60px -20px rgb(0 0 0 / .45);font-family:Inter,Arial,sans-serif;animation:ds-plaque-in 240ms cubic-bezier(.16,1,.3,1) both;} .ds-top{display:flex;gap:20px;} .ds-photo{width:96px;height:112px;border-radius:16px;background:#e9eeee;flex-shrink:0;} .ds-plaque h3{margin:0;font-family:'Nunito Sans',Arial,sans-serif;font-weight:800;font-size:1.5rem;line-height:1.2;color:#07525c;} .ds-area{margin:8px 0 0;font-weight:600;color:#07525c;} .ds-help{margin:20px 0 0;line-height:1.6;} .ds-help b{color:#07525c;font-weight:600;} .ds-cta{margin-top:20px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:9999px;background:#07525c;color:#fff;font-weight:600;text-decoration:none;} .ds-cta:hover{background:#053f47;} .ds-cta:focus-visible{outline:3px solid #07525c;outline-offset:3px;} @keyframes ds-plaque-in{from{opacity:0;transform:translateX(-14px);filter:blur(3px);}to{opacity:1;transform:none;filter:none;}} @media (prefers-reduced-motion:reduce){.ds-plaque{animation:none;}}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled white field with 2px tinted border; focus darkens the border and adds a teal halo.",
+      "html": "<label class=\"ds-field\"><span>Nombre de tu mascota</span><input class=\"ds-input\" placeholder=\"Luna\"></label>",
+      "css": ".ds-field{display:block;font-family:Inter,Arial,sans-serif;} .ds-field span{font-weight:600;color:#07525c;} .ds-input{margin-top:8px;display:block;width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;font-size:1rem;color:#263b3f;background:#fff;border:2px solid rgb(7 82 92 / .2);border-radius:12px;outline:none;transition:border-color 200ms,box-shadow 200ms;} .ds-input::placeholder{color:#607377;} .ds-input:hover{border-color:rgb(7 82 92 / .4);} .ds-input:focus{border-color:#07525c;box-shadow:0 0 0 4px rgb(0 157 170 / .2);}"
+    },
+    {
+      "name": "Text Field, Error",
+      "kind": "input",
+      "refersTo": "input-error",
+      "description": "Invalid field: brick border plus a described error line with alert icon.",
+      "html": "<label class=\"ds-field-e\"><span>Teléfono o WhatsApp</span><input class=\"ds-input-e\" aria-invalid=\"true\" value=\"55 12\"><p class=\"ds-err\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v4M12 16h.01\"/></svg>Revisa el número: debe tener al menos 8 dígitos.</p></label>",
+      "css": ".ds-field-e{display:block;font-family:Inter,Arial,sans-serif;} .ds-field-e span{font-weight:600;color:#07525c;} .ds-input-e{margin-top:8px;display:block;width:100%;box-sizing:border-box;padding:12px 16px;font:inherit;color:#263b3f;background:#fff;border:2px solid #b4361b;border-radius:12px;outline:none;} .ds-input-e:focus{border-color:#07525c;box-shadow:0 0 0 4px rgb(0 157 170 / .2);} .ds-err{margin:8px 0 0;display:flex;gap:6px;align-items:flex-start;font-size:.92rem;font-weight:500;color:#a2301a;} .ds-err svg{flex-shrink:0;margin-top:2px;}"
+    },
+    {
+      "name": "Choice Tiles",
+      "kind": "chip",
+      "refersTo": "choice-selected",
+      "description": "Two-option radio tiles; checked fills teal-dark.",
+      "html": "<div class=\"ds-choices\"><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-sp\" checked>Perro</label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-sp\">Gato</label></div>",
+      "css": ".ds-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:Inter,Arial,sans-serif;} .ds-choice{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid rgb(7 82 92 / .2);border-radius:12px;font-weight:600;color:#07525c;cursor:pointer;transition:background-color 200ms,border-color 200ms,color 200ms;} .ds-choice input{position:absolute;opacity:0;width:1px;height:1px;} .ds-choice:hover{border-color:rgb(7 82 92 / .4);} .ds-choice:has(:checked){background:#07525c;border-color:#07525c;color:#fff;} .ds-choice:has(:focus-visible){outline:3px solid #07525c;outline-offset:3px;}"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Sticky warm-white bar: logo left, Inter links with pill hover wash, WhatsApp pill right.",
+      "html": "<header class=\"ds-header\"><span class=\"ds-logo\">PetCare 360</span><nav><a href=\"#\">Especialidades</a><a href=\"#\">Equipo</a><a href=\"#\">Pide tu cita</a></nav><a class=\"ds-hcta\" href=\"#\">Escríbenos por WhatsApp</a></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:24px;height:72px;padding:0 32px;background:rgb(255 247 242 / .95);border-bottom:1px solid rgb(7 82 92 / .1);font-family:Inter,Arial,sans-serif;} .ds-logo{font-family:'Nunito Sans',Arial,sans-serif;font-weight:900;color:#07525c;} .ds-header nav{margin-left:auto;display:flex;gap:4px;} .ds-header nav a{padding:8px 14px;border-radius:9999px;font-size:.95rem;font-weight:500;color:#263b3f;text-decoration:none;transition:background-color 200ms,color 200ms;} .ds-header nav a:hover{background:rgb(7 82 92 / .08);color:#07525c;} .ds-header a:focus-visible{outline:3px solid #07525c;outline-offset:3px;} .ds-hcta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:9999px;background:#07525c;color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;} .ds-hcta:hover{background:#053f47;}"
+    },
+    {
+      "name": "Ordered Step",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "Numbered teal-dark discs joined by a rule on the aqua field; a not-yet step uses a dashed ring.",
+      "html": "<ol class=\"ds-steps\"><li><span class=\"ds-disc\">1</span><div><h4>Elige la especialidad</h4><p>En el directorio o en el formulario.</p></div></li><li><span class=\"ds-disc ds-soon\">4</span><div><h4>Seguimiento de tu mascota <span class=\"ds-chip\">Próximamente</span></h4><p>Pronto en el portal de pacientes.</p></div></li></ol>",
+      "css": ".ds-steps{list-style:none;margin:0;padding:24px;background:#37cdd7;font-family:Inter,Arial,sans-serif;color:#263b3f;} .ds-steps li{display:flex;gap:20px;padding-bottom:24px;} .ds-disc{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border-radius:9999px;background:#07525c;color:#fff;font-family:'Nunito Sans',Arial,sans-serif;font-weight:900;font-size:1.15rem;font-variant-numeric:tabular-nums;} .ds-soon{background:transparent;border:2px dashed #07525c;color:#07525c;box-sizing:border-box;} .ds-steps h4{margin:6px 0 0;font-family:'Nunito Sans',Arial,sans-serif;font-weight:800;font-size:1.25rem;color:#07525c;} .ds-steps p{margin:6px 0 0;line-height:1.6;} .ds-chip{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 10px;border-radius:9999px;background:#07525c;color:#fff;font-family:Inter,Arial,sans-serif;font-size:.8rem;font-weight:600;}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Solid teal-dark pill marking a feature that is not live yet.",
+      "html": "<span class=\"ds-status\">Próximamente</span>",
+      "css": ".ds-status{display:inline-block;padding:2px 10px;border-radius:9999px;background:var(--color-teal-dark,#07525c);color:#fff;font-family:Inter,Arial,sans-serif;font-size:.8rem;font-weight:600;line-height:1.5;}"
+    },
+    {
+      "name": "Video Tip",
+      "kind": "card",
+      "refersTo": "video-play",
+      "description": "9:16 poster in a 20px frame with sand lift; the brown play pill sits below the frame, never over the baked-text poster.",
+      "html": "<div class=\"ds-tip\"><div class=\"ds-poster\"></div><button class=\"ds-play\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 4v16a1 1 0 0 0 1.52.85l13-8a1 1 0 0 0 0-1.7l-13-8A1 1 0 0 0 6 4z\"/></svg>Ver video</button></div>",
+      "css": ".ds-tip{background:#f5e8da;padding:24px;width:200px;} .ds-poster{aspect-ratio:9/16;border-radius:20px;background:rgb(74 43 29 / .1);box-shadow:0 18px 40px -18px rgb(74 43 29 / .45);cursor:pointer;} .ds-play{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:9999px;background:#4a2b1d;color:#f5e8da;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;transition:opacity 200ms,transform 200ms;} .ds-play:hover{transform:translateY(-2px);} .ds-play:focus-visible{outline:3px solid #4a2b1d;outline-offset:3px;} @media (prefers-reduced-motion:reduce){.ds-play:hover{transform:none;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clinic Directory Board",
+    "overview": "**Creative North Star: \"The Clinic Directory Board\"**\n\nThe site works like the wayfinding signage in a clinic lobby. A deep teal board fills the first viewport. On it, every specialty is a pill-shaped plaque with a round marker and the name of the vet who leads it. Choosing one lights it orange and opens that vet's card, with a portrait and the two ways to get in touch. Below the board, colour comes in whole regions rather than scattered accents: a warm white ground for the team, an aqua field for the ordered appointment steps, and a sand-and-brown field for the educational tips.\n\nThe tone is warm, clear and medically confident. Specialty names are set large in a heavy rounded sans so people find their area at a glance. Reading text is plain Inter at a comfortable size. Corners are generous everywhere, from pill buttons and plaques to 20px cards, and shadows are soft and tinted. The brand guide's palette is binding (PETCARE360_DESIGN_RULES.md). The user decided it governs over colours measured in the logo, and the logo itself is never recoloured.",
+    "keyCharacteristics": [
+      "A full-width deep teal board with a single wave edge into the warm white page.",
+      "Pill plaques in a strict column of round markers; the active plaque becomes an orange field with ink text.",
+      "Colour owns whole sections (teal board, aqua field, sand field), never small scattered accents.",
+      "Heavy rounded display type (Nunito Sans 800–900) over plain Inter body text.",
+      "Soft, teal-tinted shadows and generous radii; no hard edges or bevels.",
+      "Short, quiet motion (200–240 ms, expo-out) along the board's axis, with no bounce."
+    ],
+    "rules": [
+      {
+        "name": "The Whole-Field Rule",
+        "body": "Colour is applied to entire regions (the board, the aqua appointment field, the sand tips field), never sprinkled as accents across a neutral page. A new section takes a field or stays on warm white.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Lit Plaque Rule",
+        "body": "Orange fills exactly one thing at a time: the active choice. Elsewhere it appears only as icons sitting beside text, the selection colour, the caret, or focus on the board. It is never a button fill with white text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Untouched Logo Rule",
+        "body": "The logo is shown as supplied, on light grounds only, blended with `mix-blend-multiply` so its white box disappears. It is never recoloured, filtered, reversed onto the board or animated.",
+        "section": "colors"
+      },
+      {
+        "name": "The Headings-Are-Nunito Rule",
+        "body": "All h1–h3 elements are set in the display face with `text-wrap: balance`. Inter never sets a heading, and Nunito never sets running text or form controls.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Digits Rule",
+        "body": "Phone fields and step numbers use tabular numerals (`font-variant-numeric: tabular-nums`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Tinted Shadow Rule",
+        "body": "A shadow takes the hue of the field it sits on: teal on light and aqua grounds, brown on sand. The deep near-black shadow is reserved for the dark board.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put white text only on teal-dark or teal-deep, and ink text on orange and aqua.",
+      "Do give each new section a whole colour field (board teal-dark, aqua, sand) or leave it on warm white. Never colour fragments of a neutral section.",
+      "Do keep every button, row and chip a pill, every card at 20px, and every field at 12px.",
+      "Do switch the focus ring to orange on the teal board and keep it teal-dark everywhere else.",
+      "Do tint shadows toward the field beneath them (teal on light grounds, brown on sand).",
+      "Do limit motion to 200–240ms along one axis with expo-out easing, no bounce, and an instant swap under reduced motion.",
+      "Do keep sand and brown inside educational content (tips, articles), as the brand guide reserves them.",
+      "Do place play and other controls below a poster that carries baked-in text, never over it."
+    ],
+    "donts": [
+      "Don't put white text on orange (#ff7f1f) or brand teal (#009daa). Both fall below 4.5:1.",
+      "Don't recolour, reverse, filter or animate the logo, or place it on the teal board.",
+      "Don't light more than one plaque orange at a time, or use orange as a general button colour.",
+      "Don't number lists whose order carries no meaning. Numbered discs belong only to ordered steps.",
+      "Don't repeat the wave edge. It appears once, at the foot of the board.",
+      "Don't use hard offset shadows, bevels or glossy effects.",
+      "Don't set running text, labels or form controls in Nunito Sans, or headings in Inter."
+    ]
+  }
+}
