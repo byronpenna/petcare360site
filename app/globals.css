@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-nunito);
+
+  /* Paleta de PETCARE360_DESIGN_RULES.md (decisión de marca 2026-12-08). */
+  --color-orange: #ff7f1f;
+  --color-teal: #009daa;
+  --color-teal-dark: #07525c;
+  --color-teal-deep: #053f47;
+  --color-aqua: #37cdd7;
+  --color-bg: #fff7f2;
+  --color-surface: #ffffff;
+  --color-ink: #263b3f;
+  --color-muted: #607377;
+  --color-sand: #f5e8da;
+  --color-brown: #4a2b1d;
+
+  /* Texto secundario sobre el tablero turquesa oscuro: teñido del propio tono. */
+  --color-board-soft: #bfe6e9;
+  --color-board-line: rgb(255 255 255 / 0.16);
+
+  --radius-card: 20px;
+  --shadow-card: 0 10px 30px -12px rgb(7 82 92 / 0.28), 0 2px 6px rgb(7 82 92 / 0.08);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --focus: var(--color-teal-dark);
+  scrollbar-color: var(--color-teal) var(--color-bg);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  caret-color: var(--color-orange);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Sobre el tablero oscuro el foco cambia a naranja (3.4:1 frente al turquesa). */
+.on-board {
+  --focus: var(--color-orange);
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* La placa del directorio entra desde el tablero cuando cambia de especialidad. */
+@keyframes plaque-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.plaque-in {
+  animation: plaque-in 240ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plaque-in {
+    animation: none;
+  }
+}
