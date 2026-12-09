@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js (App Router) + Tailwind CSS, chosen by the user on 2026-12-08 to match the team's other public site (`aula/apps/public_web`: Next.js 16, React 19, Tailwind 4, TypeScript, oxlint). Hosting and deploy target: undecided.
+Next.js (App Router) + Tailwind CSS, chosen by the user on 2026-12-08 to match the team's other public site (`aula/apps/public_web`: Next.js 16, React 19, Tailwind 4, TypeScript, oxlint). Hosting: AWS Amplify (static export, `amplify.yml`), auto-deploying the `main` branch of github.com/byronpenna/petcare360site; served at https://petcare360.ritsasolutions.com (2026-12-09).
 
 ## Users
 
@@ -41,7 +41,7 @@ Specialist veterinary care under one roof — the brand references list **Oncolo
 - **Patient portal (future):** patients will follow up on their pet's care in a portal built later. The site should leave a clear, honest entry point for it once it exists; it must not pretend the portal is live before it is.
 - **Site sections (from brand rules):** Inicio, Especialidades, Sobre nosotros, Consejos para mascotas, Contacto.
 - Language: Spanish.
-- Domain, hosting and analytics: undecided.
+- Hosting and domain: AWS Amplify at petcare360.ritsasolutions.com (a RITSA Solutions subdomain; the clinic's own domain is undecided). Analytics: undecided.
 
 ## Brand Commitments
 
