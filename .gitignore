@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+dist
+.env.local
+*.tsbuildinfo
+.DS_Store
+tmp
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+.claude/settings.local.json
+next-env.d.ts
