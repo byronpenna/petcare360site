@@ -1,0 +1,29 @@
+{
+  "name": "petcare360-infra",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "synth": "cdk synth --profile aula",
+    "diff": "cdk diff --profile aula",
+    "deploy": "cdk deploy --profile aula --require-approval never --outputs-file cdk-outputs.json && node scripts/write-config.mjs",
+    "typecheck": "tsc --noEmit",
+    "admin:create-user": "bash scripts/create-user.sh"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.1195.0",
+    "@aws-sdk/client-dynamodb": "^3.1194.0",
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/lib-dynamodb": "^3.1194.0",
+    "@aws-sdk/s3-presigned-post": "^3.1194.0",
+    "@aws-sdk/s3-request-presigner": "^3.1194.0",
+    "@types/aws-lambda": "^8.10.166",
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1151.0",
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

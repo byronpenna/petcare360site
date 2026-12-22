@@ -115,3 +115,34 @@ a {
     animation: none;
   }
 }
+
+/* Calendario del panel (react-day-picker) con los colores de la marca. */
+.admin-calendar .rdp-root {
+  --rdp-accent-color: var(--color-teal-dark);
+  --rdp-accent-background-color: rgb(7 82 92 / 0.08);
+  --rdp-today-color: var(--color-orange);
+  --rdp-day-height: 44px;
+  --rdp-day-width: 44px;
+  --rdp-day_button-height: 42px;
+  --rdp-day_button-width: 42px;
+  --rdp-selected-border: 2px solid var(--color-teal-dark);
+  --rdp-dropdown-gap: 0.5rem;
+  font-size: 0.98rem;
+}
+.admin-calendar .rdp-selected .rdp-day_button {
+  background: var(--color-teal-dark);
+  color: #fff;
+  font-weight: 700;
+}
+.admin-calendar .rdp-today:not(.rdp-selected) .rdp-day_button {
+  font-weight: 700;
+}
+.admin-calendar .rdp-caption_label,
+.admin-calendar .rdp-dropdown {
+  font-weight: 700;
+  color: var(--color-teal-dark);
+  text-transform: capitalize;
+}
+.admin-calendar .rdp-weekday {
+  text-transform: capitalize;
+}
