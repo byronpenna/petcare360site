@@ -6,6 +6,7 @@ import { ApiError, petsApi, type Pet, type PetInput } from "@/lib/admin-api";
 import { formatAge, formatFechaCita, formatHora, SPECIES_LABEL, splitCitas } from "@/lib/pet-schema";
 import { PetForm } from "./pet-form";
 import { PetDetail } from "./pet-detail";
+import { WriteOwner } from "./write-owner";
 import { InviteButton, InvitePanel, OwnerStatus } from "./invite-owner";
 import { LinkOwnerButton, LinkOwnerPanel, UnlinkOwner } from "./link-owner";
 import { fieldClass, primaryButton } from "./login";
@@ -212,6 +213,7 @@ export function PetsPanel({ onSessionExpired }: { onSessionExpired: () => void }
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center gap-1">
+                    <WriteOwner pet={p} />
                     <InviteButton
                       pet={p}
                       onCreated={(link, updated) => {

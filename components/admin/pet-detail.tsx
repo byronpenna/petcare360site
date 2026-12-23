@@ -17,6 +17,7 @@ import { DateField } from "./date-field";
 import { fieldClass, primaryButton, secondaryButton } from "./login";
 import { OwnerStatus } from "./invite-owner";
 import { PhotoPicker, type PhotoValue } from "./photo-picker";
+import { WriteOwner } from "./write-owner";
 
 type Errors = Record<string, string | undefined>;
 
@@ -77,10 +78,13 @@ export function PetDetail({
             <OwnerStatus pet={pet} />
           </p>
         </div>
-        <button type="button" onClick={onEdit} className={secondaryButton}>
-          <IconPencil aria-hidden size={18} stroke={1.75} />
-          Editar datos
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <WriteOwner pet={pet} variant="outline" />
+          <button type="button" onClick={onEdit} className={secondaryButton}>
+            <IconPencil aria-hidden size={18} stroke={1.75} />
+            Editar datos
+          </button>
+        </div>
       </div>
 
       <p role="status" aria-live="polite" className="mt-4 min-h-6 font-medium text-teal-dark">

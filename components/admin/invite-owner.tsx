@@ -8,7 +8,7 @@ const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("es-SV", { day: "2-digit", month: "2-digit", year: "numeric" });
 
 /** Teléfono para wa.me: 8 dígitos se asumen de El Salvador (+503). */
-function waNumber(phone: string) {
+export function waNumber(phone: string) {
   const d = phone.replace(/\D/g, "");
   return d.length === 8 ? `503${d}` : d;
 }
