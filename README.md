@@ -66,12 +66,25 @@ La API valida el rol en cada petición: un cliente recibe 403 en cualquier ruta 
 - Cada ficha guarda quién la modificó por última vez y cuándo. Las reglas de validación viven en `lib/pet-schema.ts` y las usan tanto el panel como la API.
 - **Fotos:** el navegador las reduce a 1600 px (JPEG) y las sube directo a un bucket S3 privado con un permiso firmado; se ven con URLs firmadas de 1 hora. Al quitar o cambiar la foto, o borrar la ficha, se borra el archivo.
 
+### Citas y medicinas
+
+Al tocar el nombre de una mascota en el panel se abre su ficha completa, con dos secciones:
+
+- **Citas:** fecha (dd/mm/aaaa, escrita o con calendario), hora, motivo (opcional) e indicaciones para el dueño (opcional, p. ej. «No debe comer antes del examen»). Se muestran primero las próximas; las pasadas quedan en «Citas anteriores». La lista del panel muestra la próxima cita de cada mascota. Las horas son de El Salvador.
+- **Medicinas:** nombre, indicaciones (dosis, frecuencia, duración; opcional) y foto de referencia (opcional, se sube igual que la foto de la mascota).
+
+El dueño ve en «Mi mascota» sus próximas citas con las indicaciones y sus medicinas con la foto, en solo lectura. Citas y medicinas se guardan dentro de la ficha (`citas`, `medicinas`), cada una con su id.
+
 ### Invitar al dueño
 
 1. En el panel, cada ficha sin dueño registrado tiene **Invitar al dueño**. Genera un enlace `/registro/?t=…` de un solo uso que vence en 7 días (una invitación nueva anula la anterior) y ofrece copiarlo o enviarlo por WhatsApp o correo.
 2. El dueño abre el enlace, ve el correo que registró la clínica y elige su contraseña. Se crea su cuenta con rol `cliente` y la mascota queda asociada a ella.
 3. Si ese correo ya tenía cuenta (otra mascota), solo confirma y la ficha se agrega a su cuenta.
 4. El panel muestra el estado: *Invitado · vence dd/mm/aaaa* o *Dueño registrado*.
+
+### Asociar a una cuenta existente
+
+Si el dueño ya tiene cuenta (por ejemplo, registró antes otra mascota), en la ficha está **Asociar a cuenta**: abre un buscador de cuentas `cliente` por correo, con la que coincide con el correo de la ficha primero y cuántas mascotas tiene cada una. Al asociar, la invitación pendiente se anula. Una ficha asociada muestra *Dueño registrado · correo de la cuenta* y tiene **Desvincular** (la cuenta sigue existiendo, solo deja de ver esa ficha).
 
 La invitación queda ligada al correo de la ficha: si se cambia el correo antes de que el dueño se registre, el enlace deja de servir y hay que invitar de nuevo. El enlace usa el dominio desde el que se generó (en local apunta a `localhost`).
 
@@ -92,7 +105,7 @@ Proyecto AWS CDK aparte (stack **`PetCare360-Admin`**, us-east-1):
 | DynamoDB | `petcare360-pets` | On-demand, recuperación a un punto en el tiempo y protección contra borrado |
 
 Rutas:
-- Solo `superadmin`: `GET/POST /pets`, `GET/PUT/DELETE /pets/{id}`, `POST /pets/foto` (permiso de subida), `POST /pets/{id}/invitacion`.
+- Solo `superadmin`: `GET/POST /pets`, `GET/PUT/DELETE /pets/{id}`, `POST /pets/foto` (permiso de subida), `POST /pets/{id}/invitacion`, `PUT/DELETE /pets/{id}/propietario` (asociar o desvincular cuenta), `POST /pets/{id}/citas`, `PUT/DELETE /pets/{id}/citas/{itemId}`, lo mismo para `medicinas`, y `GET /clientes` (cuentas de dueños).
 - Cualquier sesión: `GET /mis-mascotas` (fichas asociadas al usuario, vía el índice `byOwner`).
 - Públicas (el token del enlace es la credencial): `GET/POST /invitaciones/{token}`.
 

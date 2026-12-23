@@ -38,11 +38,118 @@ export type Pet = PetInput & {
   fotoUrl?: string;
   /** sub de Cognito del dueño cuando ya se registró. */
   propietarioSub?: string;
+  /** Correo de la cuenta asociada (puede diferir del correo de la ficha). */
+  propietarioCuenta?: string;
   /** Última invitación enviada al dueño (mientras no se registre). */
   invitacion?: { correo: string; enviadaEn: string; venceEn: string };
+  citas?: Cita[];
+  medicinas?: Medicina[];
 };
 
+// ---------------------------------------------------------------------------
+// Citas y medicinas de una ficha.
+
+export type CitaInput = {
+  /** AAAA-MM-DD, hora de El Salvador. */
+  fecha: string;
+  /** HH:MM (24 h), hora de El Salvador. */
+  hora: string;
+  motivo: string;
+  /** Indicaciones para el dueño, p. ej. "No debe comer antes del examen". */
+  indicaciones: string;
+};
+export type Cita = CitaInput & { id: string; createdAt: string; updatedBy: string };
+
+export type MedicinaInput = {
+  nombre: string;
+  /** Dosis, frecuencia, duración… */
+  indicaciones: string;
+  /** Foto de referencia (fotos/…); vacío si no tiene. */
+  fotoKey: string;
+};
+export type Medicina = MedicinaInput & { id: string; createdAt: string; updatedBy: string; fotoUrl?: string };
+
+type Result<T> = { ok: true; value: T } | { ok: false; errors: Partial<Record<keyof T, string>> };
+
+const str = (data: Record<string, unknown>, k: string) => (typeof data[k] === "string" ? (data[k] as string).trim() : "");
+const isRealDate = (iso: string) => /^\d{4}-\d{2}-\d{2}$/.test(iso) && !Number.isNaN(Date.parse(iso));
+
+export function validateCita(data: Record<string, unknown>): Result<CitaInput> {
+  const errors: Partial<Record<keyof CitaInput, string>> = {};
+  const fecha = str(data, "fecha");
+  const hora = str(data, "hora");
+  const motivo = str(data, "motivo");
+  const indicaciones = str(data, "indicaciones");
+  if (!fecha) errors.fecha = "Indica la fecha de la cita.";
+  else if (!isRealDate(fecha)) errors.fecha = "Revisa la fecha: escríbela como dd/mm/aaaa.";
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(hora)) errors.hora = "Indica la hora de la cita.";
+  if (motivo.length > 120) errors.motivo = "Máximo 120 caracteres.";
+  if (indicaciones.length > 1000) errors.indicaciones = "Máximo 1000 caracteres.";
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, value: { fecha, hora, motivo, indicaciones } };
+}
+
+export function validateMedicina(data: Record<string, unknown>): Result<MedicinaInput> {
+  const errors: Partial<Record<keyof MedicinaInput, string>> = {};
+  const nombre = str(data, "nombre");
+  const indicaciones = str(data, "indicaciones");
+  const fotoKey = str(data, "fotoKey");
+  if (!nombre) errors.nombre = "Escribe el nombre de la medicina.";
+  else if (nombre.length > 120) errors.nombre = "Máximo 120 caracteres.";
+  if (indicaciones.length > 1000) errors.indicaciones = "Máximo 1000 caracteres.";
+  if (fotoKey && !/^fotos\/[\w-]+\.(jpg|png|webp)$/.test(fotoKey)) errors.fotoKey = "La foto no es válida. Súbela de nuevo.";
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, value: { nombre, indicaciones, fotoKey } };
+}
+
+/** Fecha y hora actuales en El Salvador, como "AAAA-MM-DD HH:MM". */
+export function clinicNowKey(now = new Date()) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/El_Salvador",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(now)
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+}
+
+/** Citas ordenadas y separadas en próximas y anteriores (hora de El Salvador). */
+export function splitCitas(citas: Cita[] = [], now = new Date()) {
+  const key = (c: Cita) => `${c.fecha} ${c.hora}`;
+  const nowKey = clinicNowKey(now);
+  const sorted = [...citas].sort((a, b) => key(a).localeCompare(key(b)));
+  return {
+    proximas: sorted.filter((c) => key(c) >= nowKey),
+    anteriores: sorted.filter((c) => key(c) < nowKey).reverse(),
+  };
+}
+
+/** "09:30" → "9:30 a. m."; "12:00" → "12:00 m." */
+export function formatHora(hhmm: string) {
+  const [h, m] = hhmm.split(":").map(Number);
+  if (h === 12 && m === 0) return "12:00 m.";
+  const suffix = h < 12 ? "a. m." : "p. m.";
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+/** "2027-01-10" → "Dom 10/01/2027" */
+export function formatFechaCita(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dia = new Date(y, m - 1, d).toLocaleDateString("es-SV", { weekday: "short" }).replace(".", "");
+  return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} ${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+}
+
 export type Role = "superadmin" | "cliente";
+
+/** Cuenta de dueño (rol cliente) que se puede asociar a una ficha. */
+export type ClientAccount = { sub: string; email: string; mascotas: number };
 
 /** Misma política que el User Pool de Cognito (infra/lib/admin-stack.ts). */
 export function passwordProblem(pw: string) {

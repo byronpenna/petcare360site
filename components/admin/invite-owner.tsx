@@ -16,7 +16,11 @@ function waNumber(phone: string) {
 /** Estado del dueño en la fila de la ficha. */
 export function OwnerStatus({ pet }: { pet: Pet }) {
   if (pet.propietarioSub) {
-    return <span className="rounded-full bg-teal-dark px-2.5 py-0.5 text-[0.82rem] font-semibold text-white">Dueño registrado</span>;
+    return (
+      <span className="rounded-full bg-teal-dark px-2.5 py-0.5 text-[0.82rem] font-semibold text-white">
+        Dueño registrado{pet.propietarioCuenta ? ` · ${pet.propietarioCuenta}` : ""}
+      </span>
+    );
   }
   if (pet.invitacion && pet.invitacion.venceEn > new Date().toISOString()) {
     return (

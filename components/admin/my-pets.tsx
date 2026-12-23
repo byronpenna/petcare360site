@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IconPhoto } from "@tabler/icons-react";
+import { IconCalendarEvent, IconPhoto, IconPill } from "@tabler/icons-react";
 import { ApiError, petsApi, type Pet } from "@/lib/admin-api";
-import { formatAge, SPECIES_LABEL } from "@/lib/pet-schema";
+import { formatAge, formatFechaCita, formatHora, SPECIES_LABEL, splitCitas } from "@/lib/pet-schema";
+import { MedicinaThumb } from "./pet-detail";
 import { isoToDisplay } from "./date-field";
 
 /** Fichas del dueño, solo lectura. */
@@ -59,6 +60,9 @@ export function MyPets({ onSessionExpired }: { onSessionExpired: () => void }) {
                 {p.referidoPor && <Item label="Referido por" value={p.referidoPor} />}
               </dl>
 
+              <Proximas pet={p} />
+              <MisMedicinas pet={p} />
+
               <h3 className="mt-7 border-t border-teal-dark/10 pt-5 text-[1.15rem] font-extrabold text-teal-dark">Propietario</h3>
               <dl className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                 <Item label="DUI" value={p.propietarioDui} tabular />
@@ -80,5 +84,61 @@ function Item({ label, value, tabular }: { label: string; value: string; tabular
       <dt className="text-[0.9rem] text-muted">{label}</dt>
       <dd className={`break-words font-semibold text-ink ${tabular ? "tabular" : ""}`}>{value || "—"}</dd>
     </div>
+  );
+}
+
+function Proximas({ pet }: { pet: Pet }) {
+  const { proximas } = splitCitas(pet.citas);
+  return (
+    <>
+      <h3 className="mt-7 flex items-center gap-2 border-t border-teal-dark/10 pt-5 text-[1.15rem] font-extrabold text-teal-dark">
+        <IconCalendarEvent aria-hidden size={22} stroke={1.75} className="text-orange" />
+        Próximas citas
+      </h3>
+      {proximas.length === 0 ? (
+        <p className="mt-2 text-muted">No hay citas agendadas.</p>
+      ) : (
+        <ul role="list" className="mt-3 space-y-3">
+          {proximas.map((c) => (
+            <li key={c.id} className="rounded-2xl border border-teal-dark/20 bg-aqua/10 p-4">
+              <p className="tabular font-display text-[1.15rem] font-extrabold text-teal-dark">
+                {formatFechaCita(c.fecha)} · {formatHora(c.hora)}
+              </p>
+              {c.motivo && <p className="mt-0.5 font-semibold">{c.motivo}</p>}
+              {c.indicaciones && (
+                <p className="mt-2 whitespace-pre-line rounded-xl bg-white px-3 py-2">
+                  <span className="font-semibold text-teal-dark">Indicaciones: </span>
+                  {c.indicaciones}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function MisMedicinas({ pet }: { pet: Pet }) {
+  const meds = pet.medicinas ?? [];
+  if (meds.length === 0) return null;
+  return (
+    <>
+      <h3 className="mt-7 flex items-center gap-2 border-t border-teal-dark/10 pt-5 text-[1.15rem] font-extrabold text-teal-dark">
+        <IconPill aria-hidden size={22} stroke={1.75} className="text-orange" />
+        Medicinas
+      </h3>
+      <ul role="list" className="mt-3 space-y-3">
+        {meds.map((m) => (
+          <li key={m.id} className="flex gap-4 rounded-2xl border border-teal-dark/20 p-4">
+            <MedicinaThumb medicina={m} />
+            <div className="min-w-0">
+              <p className="font-display text-[1.1rem] font-extrabold text-teal-dark">{m.nombre}</p>
+              {m.indicaciones && <p className="mt-1 whitespace-pre-line">{m.indicaciones}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

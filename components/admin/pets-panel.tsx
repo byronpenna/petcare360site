@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { IconPencil, IconPhoto, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react";
 import { ApiError, petsApi, type Pet, type PetInput } from "@/lib/admin-api";
-import { formatAge, SPECIES_LABEL } from "@/lib/pet-schema";
+import { formatAge, formatFechaCita, formatHora, SPECIES_LABEL, splitCitas } from "@/lib/pet-schema";
 import { PetForm } from "./pet-form";
+import { PetDetail } from "./pet-detail";
 import { InviteButton, InvitePanel, OwnerStatus } from "./invite-owner";
+import { LinkOwnerButton, LinkOwnerPanel, UnlinkOwner } from "./link-owner";
 import { fieldClass, primaryButton } from "./login";
 
 type Editing = { mode: "new" } | { mode: "edit"; pet: Pet } | null;
@@ -15,10 +17,18 @@ export function PetsPanel({ onSessionExpired }: { onSessionExpired: () => void }
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<Editing>(null);
+  // Ficha abierta (datos, citas y medicinas).
+  const [viewing, setViewing] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [status, setStatus] = useState("");
   // Enlaces de invitación recién creados, por ficha.
   const [links, setLinks] = useState<Record<string, string>>({});
+  // Ficha con el buscador de cuentas abierto.
+  const [linking, setLinking] = useState<string | null>(null);
+
+  function replacePet(updated: Pet) {
+    setPets((list) => (list ?? []).map((x) => (x.id === updated.id ? updated : x)));
+  }
 
   function handleError(err: unknown): never {
     if (err instanceof ApiError && err.status === 401) onSessionExpired();
@@ -67,6 +77,20 @@ export function PetsPanel({ onSessionExpired }: { onSessionExpired: () => void }
     } finally {
       setConfirmDelete(null);
     }
+  }
+
+  const viewed = viewing ? pets?.find((p) => p.id === viewing) : undefined;
+  if (viewed && !editing) {
+    return (
+      <PetDetail
+        key={viewed.id}
+        pet={viewed}
+        onBack={() => setViewing(null)}
+        onEdit={() => setEditing({ mode: "edit", pet: viewed })}
+        onChange={replacePet}
+        onSessionExpired={onSessionExpired}
+      />
+    );
   }
 
   if (editing) {
@@ -144,13 +168,28 @@ export function PetsPanel({ onSessionExpired }: { onSessionExpired: () => void }
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[1.2rem] font-extrabold leading-tight text-teal-dark">{p.nombre}</p>
+                  <button
+                    type="button"
+                    onClick={() => setViewing(p.id)}
+                    className="text-left font-display text-[1.2rem] font-extrabold leading-tight text-teal-dark underline decoration-teal-dark/25 underline-offset-4 hover:decoration-teal-dark"
+                  >
+                    {p.nombre}
+                    <span className="sr-only"> (abrir ficha con citas y medicinas)</span>
+                  </button>
                   <p className="mt-0.5 text-[0.98rem] text-ink">
                     {SPECIES_LABEL[p.especie] ?? p.especie} · {p.raza} · {formatAge(p.fechaNacimiento)}
                   </p>
+                  <NextCita pet={p} />
                   <p className="tabular mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.92rem] text-muted">
                     {p.propietarioDui ? `DUI ${p.propietarioDui} · ${p.propietarioTelefono}` : "Faltan los datos del propietario"}
                     <OwnerStatus pet={p} />
+                    <UnlinkOwner
+                      pet={p}
+                      onUnlinked={(updated) => {
+                        replacePet(updated);
+                        setStatus(`${updated.nombre} ya no está asociado a la cuenta del dueño.`);
+                      }}
+                    />
                   </p>
                 </div>
                 {confirmDelete === p.id ? (
@@ -176,8 +215,16 @@ export function PetsPanel({ onSessionExpired }: { onSessionExpired: () => void }
                     <InviteButton
                       pet={p}
                       onCreated={(link, updated) => {
+                        setLinking(null);
                         setLinks((l) => ({ ...l, [p.id]: link }));
-                        setPets((list) => (list ?? []).map((x) => (x.id === updated.id ? updated : x)));
+                        replacePet(updated);
+                      }}
+                    />
+                    <LinkOwnerButton
+                      pet={p}
+                      onOpen={() => {
+                        setLinks(({ [p.id]: _closed, ...rest }) => rest);
+                        setLinking(linking === p.id ? null : p.id);
                       }}
                     />
                     <button
@@ -198,6 +245,17 @@ export function PetsPanel({ onSessionExpired }: { onSessionExpired: () => void }
                     </button>
                   </div>
                 )}
+                {linking === p.id && (
+                  <LinkOwnerPanel
+                    pet={p}
+                    onClose={() => setLinking(null)}
+                    onLinked={(updated) => {
+                      setLinking(null);
+                      replacePet(updated);
+                      setStatus(`${updated.nombre} quedó asociado a ${updated.propietarioCuenta}.`);
+                    }}
+                  />
+                )}
                 {links[p.id] && (
                   <InvitePanel
                     pet={p}
@@ -212,5 +270,15 @@ export function PetsPanel({ onSessionExpired }: { onSessionExpired: () => void }
       </section>
 
     </div>
+  );
+}
+
+function NextCita({ pet }: { pet: Pet }) {
+  const next = splitCitas(pet.citas).proximas[0];
+  if (!next) return null;
+  return (
+    <p className="tabular mt-0.5 text-[0.92rem] font-semibold text-teal-dark">
+      Próxima cita: {formatFechaCita(next.fecha)} · {formatHora(next.hora)}
+    </p>
   );
 }

@@ -1,6 +1,6 @@
 import { Amplify } from "aws-amplify";
 import { fetchAuthSession } from "aws-amplify/auth";
-import type { Role } from "./pet-schema";
+import type { CitaInput, ClientAccount, MedicinaInput, Role } from "./pet-schema";
 import { adminConfig } from "./admin-config";
 
 let configured = false;
@@ -20,7 +20,7 @@ export function configureAuth() {
   configured = true;
 }
 
-export type { Pet, PetInput, Role, Species } from "./pet-schema";
+export type { Cita, CitaInput, ClientAccount, Medicina, MedicinaInput, Pet, PetInput, Role, Species } from "./pet-schema";
 import type { Pet, PetInput } from "./pet-schema";
 
 /** Error de la API con los mensajes por campo que devuelve la validación. */
@@ -70,6 +70,21 @@ export const petsApi = {
   /** Genera un enlace de registro de un solo uso para el dueño de la ficha. */
   invite: (id: string) =>
     request<{ token: string; venceEn: string; pet: Pet }>(`/pets/${encodeURIComponent(id)}/invitacion`, { method: "POST" }),
+  /** Citas y medicinas de una ficha. Cada llamada devuelve la ficha actualizada. */
+  saveItem: (petId: string, kind: "citas" | "medicinas", input: CitaInput | MedicinaInput, itemId?: string) =>
+    request<Pet>(`/pets/${encodeURIComponent(petId)}/${kind}${itemId ? `/${encodeURIComponent(itemId)}` : ""}`, {
+      method: itemId ? "PUT" : "POST",
+      body: JSON.stringify(input),
+    }),
+  deleteItem: (petId: string, kind: "citas" | "medicinas", itemId: string) =>
+    request<Pet>(`/pets/${encodeURIComponent(petId)}/${kind}/${encodeURIComponent(itemId)}`, { method: "DELETE" }),
+  /** Cuentas de dueños (rol cliente) que se pueden asociar. */
+  clients: () => request<{ items: ClientAccount[] }>("/clientes").then((r) => r.items),
+  /** Asocia la ficha a una cuenta de dueño existente. */
+  linkOwner: (id: string, sub: string) =>
+    request<Pet>(`/pets/${encodeURIComponent(id)}/propietario`, { method: "PUT", body: JSON.stringify({ sub }) }),
+  /** Quita la asociación; la cuenta del dueño sigue existiendo. */
+  unlinkOwner: (id: string) => request<Pet>(`/pets/${encodeURIComponent(id)}/propietario`, { method: "DELETE" }),
   /** Fichas del dueño con sesión iniciada (rol cliente). */
   mine: () => request<{ items: Pet[] }>("/mis-mascotas").then((r) => r.items),
   /** Sube la foto directo a S3 con un permiso firmado y devuelve su clave. */

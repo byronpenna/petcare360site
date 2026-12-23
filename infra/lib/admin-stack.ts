@@ -153,6 +153,7 @@ export class AdminStack extends Stack {
       "cognito-idp:AdminSetUserPassword",
       "cognito-idp:AdminAddUserToGroup",
       "cognito-idp:ListUsers",
+      "cognito-idp:ListUsersInGroup",
     );
 
     const api = new HttpApi(this, "AdminApi", {
@@ -175,6 +176,12 @@ export class AdminStack extends Stack {
     api.addRoutes({ path: "/pets/foto", methods: [HttpMethod.POST], integration });
     api.addRoutes({ path: "/pets/{id}", methods: [HttpMethod.GET, HttpMethod.PUT, HttpMethod.DELETE], integration });
     api.addRoutes({ path: "/pets/{id}/invitacion", methods: [HttpMethod.POST], integration });
+    api.addRoutes({ path: "/pets/{id}/propietario", methods: [HttpMethod.PUT, HttpMethod.DELETE], integration });
+    for (const kind of ["citas", "medicinas"]) {
+      api.addRoutes({ path: `/pets/{id}/${kind}`, methods: [HttpMethod.POST], integration });
+      api.addRoutes({ path: `/pets/{id}/${kind}/{itemId}`, methods: [HttpMethod.PUT, HttpMethod.DELETE], integration });
+    }
+    api.addRoutes({ path: "/clientes", methods: [HttpMethod.GET], integration });
     api.addRoutes({ path: "/mis-mascotas", methods: [HttpMethod.GET], integration });
     // Públicas: abrir y aceptar una invitación (el token del enlace es la credencial).
     api.addRoutes({

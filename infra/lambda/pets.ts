@@ -18,9 +18,23 @@ import {
   AdminSetUserPasswordCommand,
   CognitoIdentityProviderClient,
   ListUsersCommand,
+  ListUsersInGroupCommand,
+  type UserType,
 } from "@aws-sdk/client-cognito-identity-provider";
 import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from "aws-lambda";
-import { passwordProblem, PHOTO_MAX_BYTES, PHOTO_TYPES, validatePet, type Pet, type Role } from "../../lib/pet-schema.js";
+import {
+  passwordProblem,
+  PHOTO_MAX_BYTES,
+  PHOTO_TYPES,
+  validateCita,
+  validateMedicina,
+  validatePet,
+  type Cita,
+  type ClientAccount,
+  type Medicina,
+  type Pet,
+  type Role,
+} from "../../lib/pet-schema.js";
 
 const TABLE = process.env.TABLE_NAME!;
 const INVITES = process.env.INVITES_TABLE!;
@@ -79,20 +93,31 @@ function normalize(item: Record<string, unknown>): StoredPet {
     fechaNacimiento: "",
     referidoPor: "",
     fotoKey: "",
+    citas: [],
+    medicinas: [],
     ...rest,
     especie,
-  } as StoredPet;
+  } as unknown as StoredPet;
 }
+
+const signPhoto = (key: string) => getSignedUrl(s3, new GetObjectCommand({ Bucket: BUCKET, Key: key }), { expiresIn: 3600 });
 
 /** Ficha lista para enviar: sin datos internos y con la URL temporal de la foto. */
 async function present(pet: StoredPet): Promise<Pet> {
   const { fotoUrl: _u, invitacion, ...rest } = pet;
   const out: Pet = { ...rest };
   if (invitacion) out.invitacion = { correo: invitacion.correo, enviadaEn: invitacion.enviadaEn, venceEn: invitacion.venceEn };
-  if (pet.fotoKey) {
-    out.fotoUrl = await getSignedUrl(s3, new GetObjectCommand({ Bucket: BUCKET, Key: pet.fotoKey }), { expiresIn: 3600 });
-  }
+  if (pet.fotoKey) out.fotoUrl = await signPhoto(pet.fotoKey);
+  out.medicinas = await Promise.all(
+    (pet.medicinas ?? []).map(async ({ fotoUrl: _m, ...m }) => (m.fotoKey ? { ...m, fotoUrl: await signPhoto(m.fotoKey) } : m)),
+  );
   return out;
+}
+
+/** Las URLs firmadas no se guardan. */
+function stripUrls(pet: StoredPet): StoredPet {
+  const { fotoUrl: _f, ...rest } = pet;
+  return { ...rest, medicinas: (pet.medicinas ?? []).map(({ fotoUrl: _m, ...m }) => m) };
 }
 
 async function getPet(id: string) {
@@ -110,6 +135,22 @@ async function findUserByEmail(email: string) {
   );
   const user = Users?.[0];
   return user ? user.Attributes?.find((a) => a.Name === "sub")?.Value ?? null : null;
+}
+
+/** Todas las cuentas con rol cliente. */
+async function listClients(): Promise<Omit<ClientAccount, "mascotas">[]> {
+  const users: UserType[] = [];
+  let next: string | undefined;
+  do {
+    const page = await cognito.send(new ListUsersInGroupCommand({ UserPoolId: USER_POOL, GroupName: "cliente", NextToken: next }));
+    users.push(...(page.Users ?? []));
+    next = page.NextToken;
+  } while (next);
+  const attr = (u: UserType, n: string) => u.Attributes?.find((a) => a.Name === n)?.Value ?? "";
+  return users
+    .filter((u) => u.Enabled !== false)
+    .map((u) => ({ sub: attr(u, "sub"), email: attr(u, "email") }))
+    .sort((a, b) => a.email.localeCompare(b.email));
 }
 
 /** Invitación vigente para el token del enlace, o el motivo por el que no sirve. */
@@ -174,7 +215,7 @@ async function publicRoute(event: APIGatewayProxyEventV2) {
   await db.send(
     new PutCommand({
       TableName: TABLE,
-      Item: { ...rest, propietarioSub: sub, updatedAt: new Date().toISOString(), updatedBy: invite.correo },
+      Item: { ...rest, propietarioSub: sub, updatedAt: new Date().toISOString(), propietarioCuenta: invite.correo, updatedBy: invite.correo },
     }),
   );
   return json(200, { correo: invite.correo, cuentaExistente, mascota: pet.nombre });
@@ -271,9 +312,85 @@ export async function handler(event: APIGatewayProxyEventV2): Promise<APIGateway
     if (route === "DELETE /pets/{id}" && id) {
       const { Attributes } = await db.send(new DeleteCommand({ TableName: TABLE, Key: { id }, ReturnValues: "ALL_OLD" }));
       await deletePhoto(Attributes?.fotoKey);
+      for (const m of (Attributes?.medicinas ?? []) as Medicina[]) await deletePhoto(m.fotoKey);
       const oldInvite = (Attributes as StoredPet | undefined)?.invitacion?.tokenHash;
       if (oldInvite) await db.send(new DeleteCommand({ TableName: INVITES, Key: { tokenHash: oldInvite } }));
       return json(204, undefined);
+    }
+
+    // Citas y medicinas: listas dentro de la ficha, con su propio id.
+    const itemRoute = /^(POST|PUT|DELETE) \/pets\/\{id\}\/(citas|medicinas)/.exec(route);
+    if (itemRoute && id) {
+      const [, method, kind] = itemRoute as unknown as [string, "POST" | "PUT" | "DELETE", "citas" | "medicinas"];
+      const itemId = event.pathParameters?.itemId;
+      const pet = await getPet(id);
+      if (!pet) return json(404, { message: "No existe esa ficha." });
+      const list = [...((pet[kind] ?? []) as (Cita | Medicina)[])];
+      const index = itemId ? list.findIndex((x) => x.id === itemId) : -1;
+      if (itemId && index < 0) return json(404, { message: "Ese registro ya no existe." });
+      const old = index >= 0 ? list[index] : undefined;
+
+      if (method === "DELETE") {
+        list.splice(index, 1);
+        if (kind === "medicinas") await deletePhoto((old as Medicina).fotoKey);
+      } else {
+        const parsed = kind === "citas" ? validateCita(parseBody(event.body) ?? {}) : validateMedicina(parseBody(event.body) ?? {});
+        if (!parsed.ok) return json(400, { errors: parsed.errors });
+        const item = { ...(old ?? { id: randomUUID(), createdAt: new Date().toISOString() }), ...parsed.value, updatedBy: actor };
+        if (old) list[index] = item as Cita | Medicina;
+        else list.push(item as Cita | Medicina);
+        if (kind === "medicinas") {
+          const prev = (old as Medicina | undefined)?.fotoKey;
+          if (prev && prev !== (item as Medicina).fotoKey) await deletePhoto(prev);
+        }
+      }
+      const updated: StoredPet = { ...pet, [kind]: list, updatedAt: new Date().toISOString(), updatedBy: actor };
+      await db.send(new PutCommand({ TableName: TABLE, Item: stripUrls(updated) }));
+      return json(200, await present(updated));
+    }
+
+    // Cuentas de dueños, para asociarlas a una ficha.
+    if (route === "GET /clientes") {
+      const [clients, all] = await Promise.all([
+        listClients(),
+        db.send(new ScanCommand({ TableName: TABLE, ProjectionExpression: "propietarioSub" })),
+      ]);
+      const counts = new Map<string, number>();
+      for (const i of all.Items ?? []) if (i.propietarioSub) counts.set(i.propietarioSub, (counts.get(i.propietarioSub) ?? 0) + 1);
+      const items: ClientAccount[] = clients.map((c) => ({ ...c, mascotas: counts.get(c.sub) ?? 0 }));
+      return json(200, { items });
+    }
+
+    // Asociar la ficha a una cuenta de dueño que ya existe.
+    if (route === "PUT /pets/{id}/propietario" && id) {
+      const sub = String(parseBody(event.body)?.sub ?? "");
+      const pet = await getPet(id);
+      if (!pet) return json(404, { message: "No existe esa ficha." });
+      const account = (await listClients()).find((c) => c.sub === sub);
+      if (!account) return json(400, { message: "Esa cuenta no existe o no es de un dueño." });
+      if (pet.invitacion?.tokenHash) {
+        await db.send(new DeleteCommand({ TableName: INVITES, Key: { tokenHash: pet.invitacion.tokenHash } }));
+      }
+      const { invitacion: _i, ...rest } = pet;
+      const updated: StoredPet = {
+        ...rest,
+        propietarioSub: account.sub,
+        propietarioCuenta: account.email,
+        updatedAt: new Date().toISOString(),
+        updatedBy: actor,
+      };
+      await db.send(new PutCommand({ TableName: TABLE, Item: updated }));
+      return json(200, await present(updated));
+    }
+
+    // Quitar la asociación (la cuenta del dueño sigue existiendo).
+    if (route === "DELETE /pets/{id}/propietario" && id) {
+      const pet = await getPet(id);
+      if (!pet) return json(404, { message: "No existe esa ficha." });
+      const { propietarioSub: _s, propietarioCuenta: _c, ...rest } = pet;
+      const updated: StoredPet = { ...rest, updatedAt: new Date().toISOString(), updatedBy: actor };
+      await db.send(new PutCommand({ TableName: TABLE, Item: updated }));
+      return json(200, await present(updated));
     }
 
     // Invitar al dueño: genera un enlace de un solo uso. El anterior deja de servir.
